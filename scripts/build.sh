@@ -11,7 +11,7 @@ BASE_URL="${BASE_URL%/}/"
 REPO_URL="${REPO_URL:-}"
 
 rm -rf build public
-mkdir -p build/meta build/data build/static/{pdf,preview,fonts}
+mkdir -p build/meta build/data build/fulltext build/static/{pdf,preview,fonts}
 
 build_standard() {
   set -euo pipefail
@@ -29,6 +29,14 @@ build_standard() {
   # PDF/UA-1: refuse to publish PDFs that are not accessible (see DAN 3200).
   typst compile --root . --pdf-standard ua-1 "$source" "build/static/pdf/$name.pdf"
   typst compile --root . --pages 1 --ppi 110 "$source" "build/static/preview/$name.png"
+
+  # Full text for the website. Typst's HTML export is experimental, so its log is
+  # only shown on failure. Keep the body; Hugo adds the page around it.
+  local html="build/fulltext/$name.html"
+  typst compile --root . --features html --format html --input format=html \
+    "$source" "$html.tmp" 2> "$html.log" || { cat "$html.log" >&2; return 1; }
+  sed -n '/<body>/,$p' "$html.tmp" | sed -e 's/^.*<body>//' -e 's/<\/body>.*$//' > "$html"
+  [[ -s "$html" ]] || { echo "ERROR: no full text extracted from $source" >&2; return 1; }
   echo "built ${name/_/ }"
 }
 export -f build_standard
@@ -67,7 +75,7 @@ cp build/data/norms.json build/static/norms.json
 
 # TeX Gyre Heros loses its i-dots at small screen sizes, so the website uses
 # Liberation Sans instead.
-for style in Regular Bold; do
+for style in Regular Italic Bold; do
   install -m 644 "$WEB_FONT_DIR/LiberationSans-$style.ttf" build/
   woff2_compress "build/LiberationSans-$style.ttf" 2> /dev/null
   mv "build/LiberationSans-$style.woff2" build/static/fonts/

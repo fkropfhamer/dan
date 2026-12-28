@@ -47,7 +47,7 @@ docker build --output public .
 | `norms/` | the standards, one file per number |
 | `templates/dan_template.typ` | document template, validates the header fields |
 | `templates/standard_template.typ` | starter file for new standards |
-| `scripts/build.sh` | reads metadata, builds PDFs, writes `norms.json`, runs Hugo |
+| `scripts/build.sh` | reads metadata, builds PDFs and HTML full text, writes `norms.json`, runs Hugo |
 | `site/content/` | descriptive pages (Markdown) |
 | `site/` | the rest of the Hugo website |
 

@@ -8,6 +8,10 @@
 #let muted = luma(90)
 #let satire-notice = [Satire. Keine echte Norm, kein Bezug zu DIN e.~V.]
 
+// scripts/build.sh compiles every standard twice: to PDF, and with
+// `--input format=html` to the full text shown on the website.
+#let is-html = sys.inputs.at("format", default: "pdf") == "html"
+
 #let _months = (
   "Januar", "Februar", "März", "April", "Mai", "Juni", "Juli",
   "August", "September", "Oktober", "November", "Dezember",
@@ -78,6 +82,19 @@
   )
 ]
 
+// HTML variant of the document body. Styling is left to site/assets/dan.css.
+#let _html-body(body) = {
+  set text(lang: "de", region: "DE")
+  set heading(numbering: "1.1")
+  set figure.caption(separator: [ — ])
+  show figure.where(kind: table): set figure.caption(position: top)
+  set math.equation(numbering: "(1)", supplement: [Formel])
+  show math.equation.where(block: true): it => html.elem("div", attrs: (class: "formula"))[
+    #it #html.span(context counter(math.equation).display("(1)"))
+  ]
+  body
+}
+
 #let dan(
   norm-id: none,
   ausgabe: none,
@@ -111,6 +128,9 @@
     schlagworte: schlagworte, status: status, ersatz: ersatz,
   )
   let date = _parse-date(ausgabe)
+
+  if is-html { return _html-body(body) }
+
 
   set document(
     title: norm-id + ":" + ausgabe + " – " + titel-de,
@@ -173,44 +193,81 @@
 
 // Everything after `#show: annexes` is an (always informative) annex; use normal headings.
 #let annexes(body) = {
-  pagebreak(weak: true)
   counter(heading).update(0)
-  set heading(numbering: "A.1", supplement: [Anhang])
-  show heading.where(level: 1): it => block(above: 2em, below: 1.4em, width: 100%, align(center)[
-    Anhang #counter(heading).display("A") \ #text(weight: "regular")[(informativ)] \ #it.body
-  ])
-  body
+  if is-html {
+    set heading(
+      numbering: (..n) => "Anhang " + numbering("A.1", ..n) + " (informativ)",
+      supplement: none,
+    )
+    body
+  } else {
+    pagebreak(weak: true)
+    set heading(numbering: "A.1", supplement: [Anhang])
+    show heading.where(level: 1): it => block(above: 2em, below: 1.4em, width: 100%, align(center)[
+      Anhang #counter(heading).display("A") \ #text(weight: "regular")[(informativ)] \ #it.body
+    ])
+    body
+  }
 }
 
 // Entry in the terms section: numbered heading, English equivalent, definition.
 #let term(de, en, definition) = {
   heading(level: 2)[#de]
-  par(text(9pt, fill: muted)[en: #text(lang: "en", en)])
+  if is-html {
+    html.p(class: "en")[en: #html.span(lang: "en", en)]
+  } else {
+    par(text(9pt, fill: muted)[en: #text(lang: "en", en)])
+  }
   par(definition)
 }
 
-#let note(body) = block(inset: (left: 6mm), text(9pt)[ANMERKUNG #h(2mm) #body])
-#let example(body) = block(inset: (left: 6mm), text(9pt)[BEISPIEL #h(2mm) #body])
+#let _remark(label, body) = if is-html {
+  html.p(class: "remark")[#html.span(class: "label", label) #body]
+} else {
+  block(inset: (left: 6mm), text(9pt)[#label #h(2mm) #body])
+}
+#let note(body) = _remark("ANMERKUNG", body)
+#let example(body) = _remark("BEISPIEL", body)
 
-#let warning(body) = block(
-  width: 100%, stroke: (left: 3pt + dan-green), inset: (left: 4mm, y: 1.5mm), breakable: false,
-)[*WARNUNG — *#body]
+#let warning(body) = if is-html {
+  html.p(class: "warning")[*WARNUNG —* #body]
+} else {
+  block(
+    width: 100%, stroke: (left: 3pt + dan-green), inset: (left: 4mm, y: 1.5mm), breakable: false,
+  )[*WARNUNG — *#body]
+}
 
 // Numbered equation. `alt` is read out by screen readers and required by PDF/UA-1.
 #let formula(alt, equation) = math.equation(block: true, alt: alt, equation)
 
 // Legend below an equation. Takes pairs: ([symbol], [meaning])
-#let where(..pairs) = block(inset: (left: 6mm))[
-  Dabei ist
-  #grid(
-    columns: (16mm, 1fr), row-gutter: 0.8em,
-    ..pairs.pos().map(((symbol, meaning)) => (emph(symbol), meaning)).flatten(),
-  )
-]
+#let where(..pairs) = if is-html {
+  html.p[Dabei ist]
+  html.dl(class: "where", for (symbol, meaning) in pairs.pos() {
+    html.dt(emph(symbol))
+    html.dd(meaning)
+  })
+} else {
+  block(inset: (left: 6mm))[
+    Dabei ist
+    #grid(
+      columns: (16mm, 1fr), row-gutter: 0.8em,
+      ..pairs.pos().map(((symbol, meaning)) => (emph(symbol), meaning)).flatten(),
+    )
+  ]
+}
 
 #let data-table(title, columns: auto, header: (), ..cells) = figure(
   caption: title,
   table(columns: columns, table.header(..header), ..cells),
 )
 
-#let drawing(title, alt, content) = figure(caption: title, kind: image, supplement: [Bild], alt: alt, content)
+#let drawing(title, alt, content) = figure(
+  caption: title, kind: image, supplement: [Bild], alt: alt,
+  if is-html {
+    html.div(class: "drawing", role: "img", aria-label: alt, html.frame({
+      set text(font: "TeX Gyre Heros", size: 10pt, lang: "de")
+      content
+    }))
+  } else { content },
+)

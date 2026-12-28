@@ -22,6 +22,10 @@
   </div>
   <a class="preview" href="{{ printf "pdf/%s.pdf" $file | relURL }}"><img src="{{ printf "preview/%s.png" $file | relURL }}" width="910" height="1287" alt="Deckblatt der {{ index . "norm-id" }}"></a>
 </article>
+<section class="prose fulltext" aria-labelledby="fulltext">
+  <p id="fulltext" class="fulltext-title">Volltext der {{ index . "norm-id" }}:{{ .ausgabe }}</p>
+  {{ (resources.Get (printf "fulltext/%s.html" $file)).Content | safeHTML }}
+</section>
 {{- else }}
 <article class="prose">
   <h1>{{ .Title }}</h1>

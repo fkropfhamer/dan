@@ -23,6 +23,9 @@ disableKinds = ["taxonomy", "term", "RSS", "section"]
   source = "data"
   target = "data"
 [[module.mounts]]
+  source = "../build/fulltext"
+  target = "assets/fulltext"
+[[module.mounts]]
   source = "../build/data"
   target = "data"
 [[module.mounts]]
