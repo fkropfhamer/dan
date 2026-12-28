@@ -1,0 +1,76 @@
+{{ define "main" }}
+{{- $standards := hugo.Data.norms.standards }}
+<section class="intro">
+  <h1>Normen für alles, was bisher auch so ging</h1>
+  <p class="satire"><strong>Diese Seite ist Satire.</strong> Keine echten Normen, kein Bezug zu DIN e.&nbsp;V. Die Einhaltung ist freiwillig, ihre Einforderung gegenüber Mitmenschen erfolgt auf eigene Gefahr.</p>
+</section>
+
+<section aria-labelledby="standards">
+  <div class="toolbar">
+    <h2 id="standards">Geltende Normen</h2>
+    <label class="search" hidden>Suchen <input type="search" id="search" placeholder="Handschlag, Scan, Ausrede" autocomplete="off"></label>
+  </div>
+  <ul class="standards">
+    {{- range $standards }}
+    {{- $file := replace (index . "norm-id") " " "_" }}
+    <li data-text="{{ printf "%s %s %s %s %s %s" (index . "norm-id") (index . "titel-de") (index . "titel-en") .klassifikation .kurzfassung (delimit .schlagworte " ") | lower }}">
+      <p class="standard-id">{{ index . "norm-id" }}</p>
+      <div>
+        <h3><a href="{{ printf "normen/%s/" ($file | lower | replaceRE "_" "-") | relURL }}">{{ index . "titel-de" }}</a></h3>
+        <p class="en" lang="en">{{ index . "titel-en" }}</p>
+        <p>{{ .kurzfassung }}</p>
+      </div>
+      <p class="meta">{{ if ne .status "Norm" }}<span>{{ .status }}</span>{{ end }}<span>Ausgabe {{ .ausgabe }}</span><span>{{ .pages }} Seiten</span><a href="{{ printf "pdf/%s.pdf" $file | relURL }}" aria-label="{{ index . "norm-id" }} als PDF öffnen">PDF öffnen</a></p>
+    </li>
+    {{- end }}
+  </ul>
+  <p id="results" role="status"></p>
+</section>
+
+<section aria-labelledby="programme">
+  <h2 id="programme">Arbeitsprogramm</h2>
+  <p>Diese Vorhaben sind beschlossen, aber noch niemandem zugewiesen.{{ with site.Params.repo }} <a href="{{ . }}/issues/new/choose">Normungsantrag stellen</a>{{ end }}</p>
+  {{- $published := slice }}{{ range $standards }}{{ $published = $published | append (index . "norm-id") }}{{ end }}
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Kennung</th><th scope="col">Gegenstand</th><th scope="col">Regelungsbedarf</th></tr></thead>
+    <tbody>
+    {{- range hugo.Data.work_programme }}{{ if not (in $published .id) }}
+      <tr><td>{{ .id }}</td><td>{{ .topic }}</td><td>{{ .gist }}</td></tr>
+    {{- end }}{{ end }}
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="references">
+  <h2 id="references">Zum Vergleich: echte Dokumente</h2>
+  <p>Nichts davon ist von uns.</p>
+  <dl class="references">
+    {{- range hugo.Data.curiosities }}
+    <dt><a href="{{ .url }}">{{ .id }}</a></dt>
+    <dd><cite>{{ .title }}</cite><br>{{ .text }}</dd>
+    {{- end }}
+  </dl>
+</section>
+
+<script>
+  (() => {
+    const input = document.getElementById("search");
+    const rows = [...document.querySelectorAll(".standards li")];
+    const results = document.getElementById("results");
+    const filter = () => {
+      const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let count = 0;
+      for (const row of rows) {
+        row.hidden = !words.every((word) => row.dataset.text.includes(word));
+        if (!row.hidden) count++;
+      }
+      results.textContent = !words.length ? ""
+        : count ? `${count} von ${rows.length} Normen`
+        : "Dieser Sachverhalt ist noch ungeregelt.";
+    };
+    input.parentElement.hidden = false;
+    input.addEventListener("input", filter);
+    filter();
+  })();
+</script>
+{{ end }}

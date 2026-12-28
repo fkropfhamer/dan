@@ -1,0 +1,29 @@
+name: Normungsantrag
+description: Einen bisher ungeregelten Zustand melden
+title: "Antrag: "
+labels: [proposal]
+body:
+  - type: input
+    id: subject
+    attributes:
+      label: Gegenstand
+      placeholder: Warentrennstab
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Festgestellter Missstand
+      description: Sachlich schildern. Namen der Beteiligten bitte weglassen.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Vorgeschlagene Regelung
+      description: Grenzwerte, Klassen, Formeln, Warnhinweise
+  - type: input
+    id: number
+    attributes:
+      label: Wunschkennung
+      placeholder: DAN 1702

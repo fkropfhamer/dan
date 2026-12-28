@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 80" role="img" aria-label="DAN">
+  <g fill="#0b4a33">
+    <path d="M0 0H10V80H0ZM200 0H210V80H200Z"/>
+    <path fill-rule="evenodd" d="M26 12H44C62 12 72 23 72 40S62 68 44 68H26ZM36 21.500V58.500H44C56 58.500 61.500 51.500 61.500 40S56 21.500 44 21.500Z"/>
+    <path d="M77 68L99.500 12H110.500L133 68H122.200L105 25.200L87.800 68Z"/>
+    <path d="M92 46H118V55H92Z"/>
+    <path d="M140 68V12H151L174 50V12H184V68H173L150 30V68Z"/>
+  </g>
+</svg>

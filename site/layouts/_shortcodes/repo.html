@@ -1,0 +1,2 @@
+{{- /* Link into the repository: repo "text" "/path". Plain text if no repository is configured. */ -}}
+{{- with site.Params.repo }}<a href="{{ . }}{{ $.Get 1 }}">{{ $.Get 0 }}</a>{{ else }}{{ .Get 0 }}{{ end -}}

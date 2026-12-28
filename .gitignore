@@ -1,0 +1,6 @@
+build/
+public/
+site/resources/
+.hugo_build.lock
+result
+*.pdf

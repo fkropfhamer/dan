@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} – DAN{{ end }}</title>
+  {{- $description := "Satirische Normblätter für Handschlag, Pünktlichkeit, Podcasts und andere bisher ungeregelte Zustände." }}
+  {{- with .Description }}{{ $description = . }}{{ end }}
+  {{- with .Params.norm }}{{ $description = .kurzfassung }}{{ end }}
+  <meta name="description" content="{{ $description }} (Satire)">
+  <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} – DAN{{ end }}">
+  <meta property="og:description" content="{{ $description }} (Satire)">
+  <meta property="og:type" content="website">
+  {{- with .Params.norm }}
+  <meta property="og:image" content="{{ .preview }}">
+  {{- end }}
+  {{- $css := resources.Get "dan.css" | resources.ExecuteAsTemplate "dan.css" . | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  <link rel="icon" type="image/svg+xml" href="{{ (resources.Get "icon.svg").RelPermalink }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="{{ "" | relURL }}" aria-label="DAN, zur Startseite">{{ (resources.Get "logo.svg").Content | replaceRE `#0b4a33` "currentColor" | safeHTML }}</a>
+    <p><strong>DEUTSCHE ALLTAGS-NORM</strong><br>Ausschuss für zwischenmenschliche Ordnung (AzO)</p>
+  </header>
+  <nav aria-label="Hauptnavigation">
+    <ul>
+      {{- range site.Menus.main }}
+      <li><a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+      {{- end }}
+    </ul>
+  </nav>
+  <main>{{ block "main" . }}{{ end }}</main>
+  <footer>
+    <p><strong>Satire.</strong> Die DAN ist kein Normenwerk und steht in keiner Verbindung zum DIN Deutsches Institut für Normung e.&nbsp;V. oder zu einer anderen Normungsorganisation.</p>
+    <p><a href="{{ "norms.json" | relURL }}">norms.json</a>{{ with site.Params.repo }} · <a href="{{ . }}">Quelltext und Normungsanträge</a>{{ end }}</p>
+  </footer>
+</body>
+</html>

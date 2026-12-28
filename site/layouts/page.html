@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{- /* Generated standards carry .Params.norm; everything else is a Markdown page. */}}
+{{- with .Params.norm }}
+{{- $file := replace (index . "norm-id") " " "_" }}
+<article class="detail">
+  <div>
+    <p class="standard-id">{{ index . "norm-id" }}</p>
+    <h1>{{ index . "titel-de" }}</h1>
+    <p class="en" lang="en">{{ index . "titel-en" }}</p>
+    <p>{{ .kurzfassung }}</p>
+    <p><a class="button" href="{{ printf "pdf/%s.pdf" $file | relURL }}">PDF öffnen</a></p>
+    <dl class="facts">
+      <dt>Status</dt><dd>{{ .status }}</dd>
+      <dt>Ausgabe</dt><dd>{{ .ausgabe }}</dd>
+      <dt>AKS</dt><dd>{{ .klassifikation }}</dd>
+      <dt>Ersatz für</dt><dd>{{ .ersatz }}</dd>
+      <dt>Umfang</dt><dd>{{ .pages }} Seiten</dd>
+      <dt>Schlagworte</dt><dd>{{ delimit .schlagworte ", " }}</dd>
+    </dl>
+    <p class="satire"><strong>Satire.</strong> Keine echte Norm, kein Bezug zu DIN e.&nbsp;V.</p>
+    <p><a href="{{ "" | relURL }}">Alle Normen</a></p>
+  </div>
+  <a class="preview" href="{{ printf "pdf/%s.pdf" $file | relURL }}"><img src="{{ printf "preview/%s.png" $file | relURL }}" width="910" height="1287" alt="Deckblatt der {{ index . "norm-id" }}"></a>
+</article>
+{{- else }}
+<article class="prose">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+</article>
+{{- end }}
+{{ end }}

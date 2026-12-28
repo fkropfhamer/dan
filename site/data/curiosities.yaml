@@ -1,0 +1,13 @@
+# Real documents. Title and link to the source only, never full text.
+- id: ISO 3103
+  title: Tea — Preparation of liquor for use in sensory tests
+  text: Legt fest, wie Tee für Geschmacksprüfungen aufgegossen wird. Gültig ist die Ausgabe von 2019.
+  url: https://www.iso.org/standard/73224.html
+- id: DIN 1385
+  title: Klosettbecken mit angeformtem Geruchsverschluß; Bau- und Prüfgrundsätze
+  text: Ausgabe 1988, inzwischen abgelöst. Bekannt wurde sie durch den künstlichen Prüfkörper für die Spülprüfung.
+  url: https://www.dinmedia.de/en/standard/din-1385/1385103
+- id: RFC 1149
+  title: A Standard for the Transmission of IP Datagrams on Avian Carriers
+  text: Internetverkehr per Brieftaube. Ein Aprilscherz vom 1. April 1990, aber ein ordentlich veröffentlichter.
+  url: https://www.rfc-editor.org/rfc/rfc1149

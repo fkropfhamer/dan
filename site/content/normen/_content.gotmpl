@@ -1,0 +1,8 @@
+{{- range hugo.Data.norms.standards }}
+  {{- $slug := index . "norm-id" | lower | replaceRE " " "-" }}
+  {{- $.AddPage (dict
+    "path" $slug
+    "title" (printf "%s – %s" (index . "norm-id") (index . "titel-de"))
+    "params" (dict "norm" .)
+  ) }}
+{{- end }}
