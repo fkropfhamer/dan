@@ -51,6 +51,20 @@ jq -s --arg base "$BASE_URL" '
   }' build/meta/*.json > build/data/norms.json
 cp build/data/norms.json build/static/norms.json
 
+# llms.txt: short, link-based overview of the site for language models.
+{
+  cat site/llms-intro.md
+  printf '\n## Normen\n\n'
+  jq -r '.standards[] | "- [\(."norm-id"): \(."titel-de")](\(.pdf)): \(.kurzfassung)"' build/data/norms.json
+  printf '\n## Über das Projekt\n\n'
+  for page in site/content/*.md; do
+    title="$(sed -n 's/^title: //p' "$page")"
+    description="$(sed -n 's/^description: //p' "$page")"
+    echo "- [$title]($BASE_URL$(basename "$page" .md)/): $description"
+  done
+  printf '\n## Daten\n\n- [norms.json](%snorms.json): alle Normen mit Kopfangaben, maschinenlesbar\n' "$BASE_URL"
+} > build/static/llms.txt
+
 # TeX Gyre Heros loses its i-dots at small screen sizes, so the website uses
 # Liberation Sans instead.
 for style in Regular Bold; do
