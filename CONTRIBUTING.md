@@ -2,6 +2,8 @@
 
 Normen entstehen durch Pull Requests. Der Pull Request ist die Sitzung des Normungsausschusses, die Review-Kommentare sind das Protokoll.
 
+Verbindlich ist [DAN 0820](norms/DAN_0820.typ). Das Folgende ist die Kurzfassung für Eilige.
+
 ## Eine Norm einreichen
 
 1. Kennung wählen. Das Arbeitsprogramm steht in [`site/data/work_programme.yaml`](site/data/work_programme.yaml), freie Themen sind willkommen.
@@ -9,7 +11,7 @@ Normen entstehen durch Pull Requests. Der Pull Request ist die Sitzung des Normu
    ```sh
    cp templates/standard_template.typ norms/DAN_1702.typ
    ```
-3. Schreiben und mit `nix-shell --run make` prüfen.
+3. Schreiben, möglichst weitgehend mit KI, und mit `nix-shell --run make` prüfen. Danach den Text in einem neuen Gespräch von einer KI gegenlesen lassen (DAN 0820, Einsatz künstlicher Intelligenz).
 4. Den Eintrag aus dem Arbeitsprogramm löschen und einen Pull Request stellen. Die fertigen PDFs hängen dort als Artefakt `standards-pdf`.
 
 ## Kopfangaben
@@ -25,7 +27,7 @@ Normen entstehen durch Pull Requests. Der Pull Request ist die Sitzung des Normu
 | `status` | `Norm`, `Entwurf`, `Zurückgezogen` | nein |
 | `ersatz` | was bisher galt | nein |
 
-Der Alltags-Klassifikations-Schlüssel (AKS) kennt bisher die Gruppen 10 Umgangsformen, 20 Zeit, 30 Medien und 40 Digitales. Neue Gruppen dürfen eröffnet werden.
+Der Alltags-Klassifikations-Schlüssel (AKS) kennt bisher die Gruppen 00 Normung, 10 Umgangsformen, 20 Zeit, 30 Medien und 40 Digitales. Neue Gruppen dürfen eröffnet werden.
 
 ## Stil
 

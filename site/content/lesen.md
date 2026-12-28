@@ -21,6 +21,7 @@ Die ersten beiden Ziffern ordnen eine Norm einem Lebensbereich zu.
 
 | Gruppe | Lebensbereich | Beispiel |
 |---|---|---|
+| 00 | Normung | [Erstellung einer DAN](/normen/dan-0820) |
 | 10 | Umgangsformen | [Begrüßungsakt](/normen/dan-5008-b) |
 | 20 | Zeit | [Pünktlichkeit](/normen/dan-1905) |
 | 30 | Medien | [Podcasts](/normen/dan-4208), [„Studien“](/normen/dan-0042) |

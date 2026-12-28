@@ -15,6 +15,10 @@ Nein. Es gibt keine Verbindung zum DIN Deutsches Institut für Normung e. V. Die
 
 Rechnerisch ja. Zwei davon taugen sogar im Ernst: die Anzahl der Handschläge in einer Gruppe aus [DAN 5008-B](/normen/dan-5008-b) und die Faustregel für die Fehlerspanne von Umfragen aus [DAN 0042](/normen/dan-0042). Die Grenzwerte selbst sind ausgedacht.
 
+## Schreibt das eine KI?
+
+Ja, möglichst viel davon. [DAN 0820](/normen/dan-0820) verlangt das sogar, ebenso eine Überprüfung durch eine KI. Fürs Ärgern, für das Ausatmen durch die Nase und für die Verantwortung bleiben Menschen zuständig.
+
 ## Darf ich eine Norm im Büro aufhängen?
 
 Dafür sind sie da. Der Satirehinweis auf dem Deckblatt muss dranbleiben, damit niemand die Teeküche danach zertifizieren lässt.
