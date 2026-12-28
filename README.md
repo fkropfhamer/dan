@@ -14,6 +14,7 @@ The standards and the website are in German; code, comments and this README are 
 
 | Number | Subject |
 |---|---|
+| [DAN 0000](norms/DAN_0000.typ) | Passwords: universal password, complexity and sticky notes |
 | [DAN 0042](norms/DAN_0042.typ) | Media “studies”: warning notices and lower thirds |
 | [DAN 0820](norms/DAN_0820.typ) | Drafting a DAN: need for regulation, structure and adoption |
 | [DAN 1905](norms/DAN_1905.typ) | Punctuality: time classes, buffers and excuses |

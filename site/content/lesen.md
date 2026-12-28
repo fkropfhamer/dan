@@ -25,7 +25,7 @@ Die ersten beiden Ziffern ordnen eine Norm einem Lebensbereich zu.
 | 10 | Umgangsformen | [Begrüßungsakt](/normen/dan-5008-b) |
 | 20 | Zeit | [Pünktlichkeit](/normen/dan-1905) |
 | 30 | Medien | [Podcasts](/normen/dan-4208), [„Studien“](/normen/dan-0042) |
-| 40 | Digitales | [PDF-Hygiene](/normen/dan-3200) |
+| 40 | Digitales | [PDF-Hygiene](/normen/dan-3200), [Passwörter](/normen/dan-0000) |
 
 ## Die Abschnitte
 
